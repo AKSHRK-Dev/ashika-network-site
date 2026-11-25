@@ -51,10 +51,6 @@ export const faqGroups: FaqGroup[] = [
         a: 'Yes. Both companies and individuals can sign up. All you need is an email address and a way to pay.',
       },
       {
-        q: 'Is there a way to use it for free?',
-        a: 'ASHIKA Group runs a support program. After review, nonprofits can use up to 20 servers for free, and individuals such as students, open source developers, people running communities for free and people in financial hardship can use up to 10. See the support program page (group.ashikanw.com/en-us/supportprogram/) for details.',
-      },
-      {
         q: 'Can minors sign up?',
         a: 'Yes, with the consent of a parent or guardian. See the Terms of Service for details.',
       },

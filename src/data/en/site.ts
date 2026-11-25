@@ -82,7 +82,6 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'Run Python 24/7', href: '/en/python' },
       { label: 'FAQ', href: '/en/faq' },
       { label: 'Blog (Japanese)', href: links.blog, external: true },
-      { label: 'Free support program', href: 'https://group.ashikanw.com/en-us/supportprogram/', external: true },
     ],
   },
   {

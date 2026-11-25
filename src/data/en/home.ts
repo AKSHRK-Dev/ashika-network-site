@@ -131,12 +131,6 @@ export const plans = {
   },
   note: ['All prices include tax. Every plan runs in Japan.'],
   list: planList,
-  support: {
-    title: 'For nonprofits, students and open source developers',
-    text: '',
-    label: 'See the support program',
-    href: 'https://group.ashikanw.com/en-us/supportprogram/',
-  },
 };
 
 /* ---------- Location ---------- */

@@ -189,13 +189,6 @@ export const plans = {
   /** 料金表のすぐ下の1行。細かい条件は、いちばん下の notes（注記・出典）に置く */
   note: ['すべて税込・国内で運用しています。'],
   list: planList,
-  /** 料金表の下に出す、支援プログラム（ASHIKA Group）への案内 */
-  support: {
-    title: '非営利団体・学生・オープンソース開発者の方へ',
-    text: '',
-    label: '支援プログラムを見る',
-    href: 'https://group.ashikanw.com/ja-jp/supportprogram/',
-  },
 };
 
 /* ---------- ロケーション ---------- */

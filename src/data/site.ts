@@ -211,7 +211,6 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'Python を24時間動かす', href: '/python' },
       { label: 'よくある質問', href: '/faq' },
       { label: 'ブログ（お知らせ・使い方）', href: links.blog, external: true },
-      { label: '無料の支援プログラム', href: 'https://group.ashikanw.com/ja-jp/supportprogram/', external: true },
     ],
   },
   {

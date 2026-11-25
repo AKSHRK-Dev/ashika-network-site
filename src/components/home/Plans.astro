@@ -240,16 +240,6 @@ const tabParts = (label: string) => {
       <a href="#notes">{notes.link}</a>
     </p>
 
-    <a class="support" href={plans.support.href} target="_blank" rel="noopener">
-      <span class="support-text">
-        <b>{plans.support.title}</b>
-        {plans.support.text && <span>{plans.support.text}</span>}
-      </span>
-      <span class="support-link">
-        {plans.support.label}
-        <Icon name="external" size={16} />
-      </span>
-    </a>
   </div>
 </section>
 
@@ -526,40 +516,6 @@ const tabParts = (label: string) => {
     font-size: 0.875rem;
     color: var(--ink-3);
     line-height: 1.7;
-  }
-
-  .support {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 24px;
-    margin-top: 1.5rem;
-    padding: 18px 20px;
-    border: 1px solid var(--ok-line);
-    border-radius: var(--r);
-    background: var(--ok-tint);
-    color: var(--ink);
-  }
-
-  .support:hover {
-    border-color: var(--ok);
-  }
-
-  .support-text {
-    display: grid;
-    flex: 1 1 24em;
-    font-size: 0.9375rem;
-  }
-
-  .support-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4em;
-    color: var(--ok);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
   }
 
   /* スマホ用の表は、幅 600px 以上では出さない */
@@ -857,15 +813,6 @@ const tabParts = (label: string) => {
       margin-top: 16px;
       font-size: 0.857rem;
       line-height: 1.6;
-    }
-
-    .support {
-      margin-top: 14px;
-      padding: 12px 14px;
-    }
-
-    .support-text {
-      font-size: 0.857rem;
     }
   }
 
