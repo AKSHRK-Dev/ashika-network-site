@@ -52,7 +52,7 @@ export const guides: Guide[] = [
     heading: 'Keep your Python<br />running.',
     lead: 'Scheduled scripts, data collection, always-on jobs. On your home PC they stop every time it restarts. Move them somewhere else and that worry is gone.',
     description:
-      'How to run Python scripts 24/7: scheduled jobs with cron, always-on processes, how much memory you need, and how it compares to running on your PC. From ¥30 a month in a data center in Japan.',
+      'How to run Python scripts 24/7: scheduled jobs with cron, always-on processes, how much memory you need, and how it compares to running on your PC. From ¥30 a month on servers in Japan.',
     keywords: 'Python,24/7,always on,scheduled,cron,scraping,automation,server,hosting,cheap,script,Japan',
     updated: '2026-09-16',
     updatedLabel: 'September 16, 2026',

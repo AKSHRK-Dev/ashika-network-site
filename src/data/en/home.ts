@@ -16,7 +16,7 @@ export const hero = {
   sub: 'Upload your bot or website, and it keeps running.',
   lead: [
     'Discord bots, Next.js sites and web apps keep running as long as they have a place to live.',
-    'We run everything in a data center in Osaka, on monthly terms.',
+    'We run everything in Osaka, on monthly terms.',
   ],
   primary: { label: 'Choose a plan', href: links.shop },
   secondary: { label: 'Compare prices', href: '#plans' },
@@ -138,7 +138,7 @@ export const location = {
   title: ['Our home:', 'northern Osaka.'],
   lead: '',
   specs: [
-    { k: 'Where', v: 'A data center in northern Osaka' },
+    { k: 'Where', v: 'Northern Osaka' },
     { k: 'Network', v: 'Tuned for Japan' },
   ],
   nodesTitle: 'Server hardware',
@@ -256,7 +256,7 @@ export const faq = {
     },
     {
       q: 'Where are the servers?',
-      a: 'In a data center in northern Osaka. We have one site, so there is nothing to choose.',
+      a: 'In northern Osaka. We have one site, so there is nothing to choose.',
     },
     {
       q: 'What is the difference between Standard and High memory?',

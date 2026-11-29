@@ -14,7 +14,7 @@ export const site = {
   url: 'https://www.ashikanw.com',
   homeTitle: 'Affordable hosting | ASHIKA Network',
   description:
-    'A place for the programs you want to keep running, from ¥30 a month in a data center in Osaka, Japan. Discord bots, web apps, scheduled scripts and more. Monthly terms, no long contracts.',
+    'A place for the programs you want to keep running, from ¥30 a month in Osaka, Japan. Discord bots, web apps, scheduled scripts and more. Monthly terms, no long contracts.',
   alternateNames: ['ASHIKA', 'ASHIKAネットワーク', 'アシカネットワーク', 'あしかネットワーク'],
   tagline2: 'Connections that stay on',
   keywords:
@@ -69,7 +69,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'What you can run', href: '/en#uses' },
       { label: 'Topping up', href: '/en#charge' },
       { label: 'The customer panel', href: '/en#panel' },
-      { label: 'Where we are (data center)', href: '/en#location' },
+      { label: 'Where we are', href: '/en#location' },
       { label: 'Server specs', href: '/en/specs' },
       { label: 'From sign-up to launch', href: '/en#flow' },
       { label: 'Price comparison', href: '/en#compare' },
@@ -160,9 +160,9 @@ export const footerText = {
   /** キャッチコピー（以前はトップの見出し。いまはフッターに置く） */
   catch: 'Connections that stay on',
   about:
-    'ASHIKA Network rents out a place for the programs you want to keep running, from ¥30 a month.\nWe run everything in a data center in northern Osaka, Japan, on monthly terms.',
+    'ASHIKA Network rents out a place for the programs you want to keep running, from ¥30 a month.\nWe run everything in northern Osaka, Japan, on monthly terms.',
   copyright: '© 2026 ASHIKA Network. All rights reserved.',
-  region: 'Our servers run in a data center in Osaka, Japan.',
+  region: 'Our servers run in Osaka, Japan.',
   credit: { before: 'Developed by', name: 'ASHIKA Group', href: 'https://group.ashikanw.com/en-us/' },
   toTop: 'Back to the top',
   climate: { label: 'We give 0.5% of our Stripe revenue to carbon removal projects', href: '/en#climate' },

@@ -1,8 +1,8 @@
 export const specsPage = {
   title: 'Server specs',
   heading: 'Server hardware',
-  description: 'CPU, memory, storage, network and power of the ASHIKA Network server nodes and of the relay, backup and monitoring systems. The nodes are in a data center in northern Osaka.',
-  lead: 'These are the machines (nodes) your servers run on, and the systems that support them. All nodes are in a data center in the Hokusetsu area of northern Osaka.',
+  description: 'CPU, memory, storage, network and power of the ASHIKA Network server nodes and of the relay, backup and monitoring systems. The nodes are in northern Osaka.',
+  lead: 'These are the machines (nodes) your servers run on, and the systems that support them. All nodes are in the Hokusetsu area of northern Osaka.',
   updated: '2026-11-13',
   updatedLabel: 'November 13, 2026',
   nodesHeading: 'Nodes',

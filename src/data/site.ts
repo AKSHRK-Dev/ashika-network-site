@@ -15,7 +15,7 @@ export const site = {
   homeTitle: '格安ホスティングならASHIKA Network｜月30円から',
   /** 検索結果の説明文（トップページと、説明を指定しないページで使う。90〜120文字が目安） */
   description:
-    '動かし続けたいプログラムの置き場所を、大阪のデータセンターから月30円で提供します。Discord Bot、Webアプリ、定期実行のスクリプトなど。1ヶ月単位でご契約でき、長期の縛りはありません。',
+    '動かし続けたいプログラムの置き場所を、大阪から月30円で提供します。Discord Bot、Webアプリ、定期実行のスクリプトなど。1ヶ月単位でご契約でき、長期の縛りはありません。',
   /** 検索エンジンに伝えるサイト名の別名（構造化データ用） */
   alternateNames: ['ASHIKA', 'ASHIKAネットワーク', 'アシカネットワーク', 'あしかネットワーク'],
   /** 見出しの下に添える一言（構造化データの slogan と、SNSカードに使う） */
@@ -198,7 +198,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'できること', href: '/#uses' },
       { label: '残高のチャージ', href: '/#charge' },
       { label: 'お客様パネルの画面', href: '/#panel' },
-      { label: '置き場所（データセンター）', href: '/#location' },
+      { label: '置き場所', href: '/#location' },
       { label: 'サーバーのスペック', href: '/specs' },
       { label: '申し込みから公開まで', href: '/#flow' },
       { label: '他社との料金比較', href: '/#compare' },
@@ -290,9 +290,9 @@ export const footerText = {
   /** キャッチコピー（以前はトップの見出し。いまはフッターに置く） */
   catch: '切れない つながりを',
   about:
-    'ASHIKA Network は、動かし続けたいプログラムの置き場所を月30円から貸し出しています。\n大阪・北摂のデータセンターで運用し、1ヶ月単位でご契約いただけます。',
+    'ASHIKA Network は、動かし続けたいプログラムの置き場所を月30円から貸し出しています。\n大阪・北摂で運用し、1ヶ月単位でご契約いただけます。',
   copyright: '© 2026 ASHIKA Network. All rights reserved.',
-  region: 'サーバーは大阪のデータセンターで運用しています。',
+  region: 'サーバーは大阪で運用しています。',
   /** 最下段に出す制作者の表記（ASHIKA Group の企業サイトへのリンク） */
   credit: { before: 'Developed by', name: 'ASHIKA Group', href: 'https://group.ashikanw.com/ja-jp/' },
   toTop: 'ページの先頭へ',

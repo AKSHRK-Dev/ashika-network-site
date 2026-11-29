@@ -40,7 +40,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'Where are the servers?',
-        a: 'In a data center in the Hokusetsu area of northern Osaka. We have one site, so there is nothing to choose when you buy. Even if you use it from outside Japan, the servers are in Osaka.',
+        a: 'In the Hokusetsu area of northern Osaka. We have one site, so there is nothing to choose when you buy. Even if you use it from outside Japan, the servers are in Osaka.',
       },
       {
         q: 'Can I use it from outside Japan?',
