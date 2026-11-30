@@ -202,6 +202,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'サーバーのスペック', href: '/specs' },
       { label: '申し込みから公開まで', href: '/#flow' },
       { label: '他社との料金比較', href: '/#compare' },
+      { label: '売上の0.5%を寄付', href: '/#climate' },
     ],
   },
   {
@@ -209,7 +210,6 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
     items: [
       { label: 'Discord Bot を24時間動かす', href: '/discord-bot' },
       { label: 'Python を24時間動かす', href: '/python' },
-      { label: 'よくある質問', href: '/faq' },
       { label: 'ブログ（お知らせ・使い方）', href: links.blog, external: true },
     ],
   },
@@ -242,36 +242,6 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'Discord で相談する', href: links.sns.discord, external: true },
       { label: '稼働状況', href: links.status, external: true },
       { label: 'メールでのお問い合わせ', href: 'mailto:support@ashikanw.com' },
-    ],
-  },
-  {
-    title: '規約・方針',
-    items: [
-      { label: '規約・方針の一覧', href: '/legal' },
-      { label: '利用規約', href: '/terms' },
-      { label: '利用方針（AUP）', href: '/aup' },
-      { label: 'プライバシーポリシー', href: '/privacy' },
-      { label: '特定商取引法に基づく表記', href: '/tokusho' },
-      { label: '資金決済法に基づく表示', href: '/kessai' },
-    ],
-  },
-  {
-    title: 'ASHIKA Group',
-    items: [
-      { label: 'ASHIKA Group について', href: 'https://group.ashikanw.com/ja-jp/about/', external: true },
-      { label: '理念', href: 'https://group.ashikanw.com/ja-jp/vision/', external: true },
-      { label: '沿革', href: 'https://group.ashikanw.com/ja-jp/history/', external: true },
-      { label: '技術・設備', href: 'https://group.ashikanw.com/ja-jp/technology/', external: true },
-      { label: 'お手伝い募集', href: 'https://group.ashikanw.com/ja-jp/join/', external: true },
-      { label: 'ブランド', href: 'https://group.ashikanw.com/ja-jp/brand/', external: true },
-    ],
-  },
-  {
-    title: '関連サービス',
-    items: [
-      { label: 'StoriaMC', href: 'https://storiamc.com/ja-jp/', external: true },
-      { label: 'SABALISU', href: 'https://minecrafts.jp', external: true },
-      { label: '4l.vc', href: 'https://4l.vc', external: true },
     ],
   },
 ];

@@ -73,6 +73,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'Server specs', href: '/en/specs' },
       { label: 'From sign-up to launch', href: '/en#flow' },
       { label: 'Price comparison', href: '/en#compare' },
+      { label: 'Giving 0.5% of revenue', href: '/en#climate' },
     ],
   },
   {
@@ -80,7 +81,6 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
     items: [
       { label: 'Run a Discord bot 24/7', href: '/en/discord-bot' },
       { label: 'Run Python 24/7', href: '/en/python' },
-      { label: 'FAQ', href: '/en/faq' },
       { label: 'Blog (Japanese)', href: links.blog, external: true },
     ],
   },
@@ -113,36 +113,6 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'Ask on Discord', href: links.sns.discord, external: true },
       { label: 'Service status', href: links.status, external: true },
       { label: 'Email us', href: 'mailto:support@ashikanw.com' },
-    ],
-  },
-  {
-    title: 'Terms and policies',
-    items: [
-      { label: 'All terms and policies', href: '/en/legal' },
-      { label: 'Terms of Service', href: '/en/terms' },
-      { label: 'Acceptable Use Policy', href: '/en/aup' },
-      { label: 'Privacy Policy', href: '/en/privacy' },
-      { label: 'Legal Notice (SCTA)', href: '/en/tokusho' },
-      { label: 'Payment Services Act Notice', href: '/en/kessai' },
-    ],
-  },
-  {
-    title: 'ASHIKA Group',
-    items: [
-      { label: 'About ASHIKA Group', href: 'https://group.ashikanw.com/en-us/about/', external: true },
-      { label: 'Vision', href: 'https://group.ashikanw.com/en-us/vision/', external: true },
-      { label: 'History', href: 'https://group.ashikanw.com/en-us/history/', external: true },
-      { label: 'Technology', href: 'https://group.ashikanw.com/en-us/technology/', external: true },
-      { label: 'Join us', href: 'https://group.ashikanw.com/en-us/join/', external: true },
-      { label: 'Brand', href: 'https://group.ashikanw.com/en-us/brand/', external: true },
-    ],
-  },
-  {
-    title: 'Other services',
-    items: [
-      { label: 'StoriaMC', href: 'https://storiamc.com/en-us/', external: true },
-      { label: 'SABALISU', href: 'https://minecrafts.jp', external: true },
-      { label: '4l.vc', href: 'https://4l.vc/en', external: true },
     ],
   },
 ];
