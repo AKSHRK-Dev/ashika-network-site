@@ -67,6 +67,8 @@ const { brand, footerColumns, footerLegal, footerText, site, snsItems, ui } = co
       }
     </ul>
 
+    <img class="ft-cf" src="/brand/cloudflare-protected.jpg" alt="Protected and accelerated by Cloudflare services" width="828" height="271" loading="lazy" />
+
     <div class="ft-bottom">
       <p>
         <span>{footerText.copyright}</span>
@@ -289,6 +291,14 @@ const { brand, footerColumns, footerLegal, footerText, site, snsItems, ui } = co
     display: inline-block;
     padding-block: 6px;
     font-size: 0.8125rem;
+  }
+
+  /* Cloudflare の表示。画像は手を加えずにそのまま出す */
+  .ft-cf {
+    display: block;
+    width: auto;
+    height: 52px;
+    margin-top: 16px;
   }
 
   .ft-bottom {
