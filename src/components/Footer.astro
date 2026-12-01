@@ -80,6 +80,66 @@ const { brand, footerColumns, footerLegal, footerText, site, snsItems, ui } = co
   </div>
 </footer>
 
+<script>
+  /*
+   * フッターの分類の開け閉めを、高さを動かしてゆっくり行う（ガクッと閉じないように）。
+   * 1つ開くと、ほかの開いている分類はゆっくり閉じる。動きを減らす設定では、すぐに開け閉めする。
+   * script が動かない環境では、ふつうの details として開け閉めできる。
+   */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DURATION = 280;
+  const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  /** 動いている最中の分類と、その向き（開く途中か、閉じる途中か） */
+  const moving = new WeakMap<HTMLDetailsElement, { animation: Animation; opening: boolean }>();
+
+  function animate(details: HTMLDetailsElement, open: boolean) {
+    const body = details.querySelector('ul');
+    if (!body || reduce.matches) {
+      details.open = open;
+      return;
+    }
+    // 途中で向きが変わったときは、今の高さから動き直す
+    const from = details.open ? body.getBoundingClientRect().height : 0;
+    moving.get(details)?.animation.cancel();
+    details.open = true;
+    const to = open ? body.scrollHeight : 0;
+    body.classList.add('is-moving');
+    const animation = body.animate(
+      [
+        { height: `${from}px`, opacity: from === 0 ? 0 : 1 },
+        { height: `${to}px`, opacity: open ? 1 : 0 },
+      ],
+      { duration: DURATION, easing: EASE },
+    );
+    moving.set(details, { animation, opening: open });
+    animation.onfinish = () => {
+      body.classList.remove('is-moving');
+      moving.delete(details);
+      if (!open) details.open = false;
+    };
+  }
+
+  for (const nav of document.querySelectorAll<HTMLElement>('.ft-nav')) {
+    const all = [...nav.querySelectorAll<HTMLDetailsElement>('details')];
+    for (const details of all) {
+      // 1つだけ開く動きは、ここで行う（ブラウザに任せると、ほかがガクッと閉じるため）
+      details.removeAttribute('name');
+      details.querySelector('summary')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        const now = moving.get(details);
+        const isOpen = now ? now.opening : details.open;
+        if (!isOpen) {
+          for (const other of all) {
+            const o = moving.get(other);
+            if (other !== details && (o ? o.opening : other.open)) animate(other, false);
+          }
+        }
+        animate(details, !isOpen);
+      });
+    }
+  }
+</script>
+
 <style>
   .footer {
     --ft-line: rgba(255, 255, 255, 0.16);
@@ -212,17 +272,9 @@ const { brand, footerColumns, footerLegal, footerText, site, snsItems, ui } = co
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .ft-nav details[open] ul {
-      animation: ft-open 0.2s ease-out;
-    }
-  }
-
-  @keyframes ft-open {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
+  /* 開け閉めの途中は、高さを動かすあいだ中身がはみ出さないようにする（動きは下の script） */
+  .ft-nav ul.is-moving {
+    overflow: hidden;
   }
 
   .ft-legal {
