@@ -67,7 +67,13 @@ const { brand, footerColumns, footerLegal, footerText, site, snsItems, ui } = co
       }
     </ul>
 
-    <img class="ft-cf" src="/brand/cloudflare-protected.jpg" alt="Protected and accelerated by Cloudflare services" width="828" height="271" loading="lazy" />
+    <div class="ft-badges">
+      <img class="ft-cf" src="/brand/cloudflare-protected.jpg" alt="Protected and accelerated by Cloudflare services" width="828" height="271" loading="lazy" />
+      {/* クラウドSSL のサイトシール。配布のスクリプトが出すものと同じ画像とリンクを、スクリプトを読まずに直接置く（www.ashikanw.com の証明書） */}
+      <a class="ft-seal" href="https://seal.cloudsecure.ne.jp/webSiteProfileCloudSSL.php?p1=www.ashikanw.com" target="_blank" rel="noopener noreferrer">
+        <img src="https://seal.cloudsecure.ne.jp/seal.cgi?p1=www.ashikanw.com&amp;p2=170-66-coressl-w" alt="クラウドSSL サイトシール" width="170" height="66" loading="lazy" />
+      </a>
+    </div>
 
     <div class="ft-bottom">
       <p>
@@ -294,11 +300,23 @@ const { brand, footerColumns, footerLegal, footerText, site, snsItems, ui } = co
   }
 
   /* Cloudflare の表示。画像は手を加えずにそのまま出す */
+  .ft-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 16px;
+  }
+
   .ft-cf {
     display: block;
     width: auto;
     height: 52px;
-    margin-top: 16px;
+  }
+
+  .ft-seal,
+  .ft-seal img {
+    display: block;
   }
 
   .ft-bottom {
