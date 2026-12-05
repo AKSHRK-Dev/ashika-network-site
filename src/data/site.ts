@@ -252,6 +252,7 @@ export const footerLegal: NavItem[] = [
   { label: '利用規約', href: '/terms' },
   { label: '利用方針 (AUP)', href: '/aup' },
   { label: 'プライバシーポリシー', href: '/privacy' },
+  { label: '利用者情報の外部送信', href: '/external-transmission' },
   { label: '特定商取引法に基づく表記', href: '/tokusho' },
   { label: '資金決済法に基づく表示', href: '/kessai' },
 ];

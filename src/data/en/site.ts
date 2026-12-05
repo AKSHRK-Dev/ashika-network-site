@@ -122,6 +122,7 @@ export const footerLegal: NavItem[] = [
   { label: 'Terms of Service', href: '/en/terms' },
   { label: 'Acceptable Use Policy', href: '/en/aup' },
   { label: 'Privacy Policy', href: '/en/privacy' },
+  { label: 'External Transmission', href: '/en/external-transmission' },
   { label: 'Legal Notice (Specified Commercial Transactions Act)', href: '/en/tokusho' },
   { label: 'Payment Services Act Notice', href: '/en/kessai' },
 ];

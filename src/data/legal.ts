@@ -55,10 +55,19 @@ export const legalDocs: LegalDoc[] = [
     title: 'プライバシーポリシー',
     heading: 'プライバシーポリシー<br>（個人情報保護方針）',
     en: 'Privacy Policy',
-    date: '2026年7月21日 制定 / 2026年10月17日 改定',
-    updated: '2026-10-17',
+    date: '2026年7月21日 制定 / 2026年12月5日 改定',
+    updated: '2026-12-05',
     description: 'ASHIKA Networkのプライバシーポリシーです。ご利用前に必ずご確認ください。',
     summary: '取得する個人情報、その利用目的、管理方法、第三者への提供などの取り扱いを定めています。',
+  },
+  {
+    href: '/external-transmission',
+    title: '利用者情報の外部送信について',
+    en: 'External Transmission of User Information',
+    date: '2026年12月5日 制定',
+    updated: '2026-12-05',
+    description: 'ASHIKA Network と ASHIKA Group のウェブサイトから外部の事業者に送られる情報、送り先、目的のお知らせです。',
+    summary: 'アクセス解析や広告のために外部の事業者に送られる情報、送り先、使う目的、止める方法をサービスごとに載せています。',
   },
   {
     href: '/tokusho',
@@ -92,7 +101,7 @@ export function legalDocProps(href: string) {
 export const legalIndex = {
   title: '規約・方針',
   description:
-    'ASHIKA Networkの利用規約、利用方針、プライバシーポリシー、特定商取引法に基づく表記、資金決済法に基づく表示のリンク集のページです。',
+    'ASHIKA Networkの利用規約、利用方針、プライバシーポリシー、利用者情報の外部送信、特定商取引法に基づく表記、資金決済法に基づく表示のリンク集のページです。',
   /** 見出しの下の文。配列の区切りでPCだけ改行する */
   lead: ['ご利用にあたって適用される規約と、法令に基づく表示をまとめています。', 'お申し込みの前にご確認ください。'],
   listHeading: '各文書のご案内',
