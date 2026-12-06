@@ -70,7 +70,6 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: 'Topping up', href: '/en#charge' },
       { label: 'The customer panel', href: '/en#panel' },
       { label: 'Where we are', href: '/en#location' },
-      { label: 'Server specs', href: '/en/specs' },
       { label: 'From sign-up to launch', href: '/en#flow' },
       { label: 'Price comparison', href: '/en#compare' },
       { label: 'Giving 0.5% of revenue', href: '/en#climate' },

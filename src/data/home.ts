@@ -200,8 +200,6 @@ export const location = {
     { k: '所在', v: '大阪府・北摂' },
     { k: '回線', v: '国内向けに最適化' },
   ],
-  /** 地図の下に並べる、ノードごとのスペックの見出し（中身は src/data/specs.ts） */
-  nodesTitle: 'サーバー本体のスペック',
   /**
    * 右側の地図。ビルド時にSVGを作るときの設定。
    * 図そのもの（海岸線・府県境・市町村と区の境界）は src/data/osaka-areas.json（国土数値情報から作成）。
@@ -438,12 +436,6 @@ export const trust = {
       icon: 'wallet',
       title: '請求は、決めた額だけ',
       desc: '',
-    },
-    {
-      icon: 'chip',
-      title: '機械の中身も公開',
-      desc: '',
-      link: { label: 'サーバーのスペックを見る', href: '/specs' },
     },
     {
       icon: 'doc',

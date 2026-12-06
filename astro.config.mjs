@@ -12,6 +12,11 @@ export default defineConfig({
     format: 'preserve',
   },
   adapter: node({ mode: 'standalone' }),
+  // サーバー本体のスペックのページはやめた（2026-12-06）。古いリンクはトップへ
+  redirects: {
+    '/specs': '/',
+    '/en/specs': '/en',
+  },
   vite: {
     server: {
       // 開発サーバー（astro dev）だけの設定。トンネル経由のホスト名を許可する。

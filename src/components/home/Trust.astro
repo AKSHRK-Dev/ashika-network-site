@@ -216,6 +216,11 @@ const { trust, sectionLabels } = content(lang).home;
     .items:has(> :nth-child(5):last-child) > :nth-child(-n + 2) {
       grid-column: span 3;
     }
+
+    /* 4枚のときは 2枚 × 2段 */
+    .items:has(> :nth-child(4):last-child) > * {
+      grid-column: span 3;
+    }
   }
 
   .item {

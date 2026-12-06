@@ -147,7 +147,6 @@ export const seo = {
     { path: '/discord-bot', lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.9 },
     { path: '/python', lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.9 },
     { path: '/faq', lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.8 },
-    { path: '/specs', lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.6 },
     { path: '/legal', lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.4 },
   ],
   /** 規約ページに共通で使う値（日付だけは legalDocs の updated を使う） */
@@ -199,7 +198,6 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
       { label: '残高のチャージ', href: '/#charge' },
       { label: 'お客様パネルの画面', href: '/#panel' },
       { label: '置き場所', href: '/#location' },
-      { label: 'サーバーのスペック', href: '/specs' },
       { label: '申し込みから公開まで', href: '/#flow' },
       { label: '他社との料金比較', href: '/#compare' },
       { label: '売上の0.5%を寄付', href: '/#climate' },

@@ -141,7 +141,6 @@ export const location = {
     { k: 'Where', v: 'Northern Osaka' },
     { k: 'Network', v: 'Tuned for Japan' },
   ],
-  nodesTitle: 'Server hardware',
   map: {
     city: '箕面市',
     pin: [135.4706, 34.8267] as [number, number],
@@ -348,12 +347,6 @@ export const trust = {
       icon: 'wallet',
       title: 'You pay only what you chose',
       desc: '',
-    },
-    {
-      icon: 'chip',
-      title: 'Hardware in the open',
-      desc: '',
-      link: { label: 'See the server specs', href: '/en/specs' },
     },
     {
       icon: 'doc',

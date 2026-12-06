@@ -1,6 +1,6 @@
 ---
 /**
- * 置き場所（大阪・北摂）。左に見出し・説明・項目の一覧、右に大阪府の地図。その下にサーバー本体のスペック。
+ * 置き場所（大阪・北摂）。左に見出し・説明・項目の一覧、右に大阪府の地図。
  * 地図の形は国土数値情報（行政区域、原典は国土地理院の測量成果）で、市町村と区の境界は実際のとおり。
  * データは src/data/osaka-areas.json（tools/osaka-map/build.py で作る）。印の位置・吹き出しの文字は
  * src/data/home.ts の location.map にある。地図は動かさない（色の付く動きはやめた）。
@@ -11,11 +11,6 @@ import { cityCenter, labels, map as geo, placeName, project } from '../../data/o
 
 const lang = langOf(Astro.url);
 const { location, sectionLabels } = content(lang).home;
-const { nodes, specsPage } = content(lang).specs;
-/* トップでは所在の行は省く（地図で分かるので） */
-const homeRows = (specs: { k: string; v: string }[]) => specs.slice(0, 5);
-/* スマホでは、ノードを横に並べた1つの表にする（上下に離れた札どうしは見比べにくいので） */
-const compareRows = homeRows(nodes[0].specs).map((s, i) => ({ k: s.k, values: nodes.map((node) => node.specs[i]?.v ?? '') }));
 
 const M = location.map;
 const [, , vw, vh] = geo.view;
@@ -87,59 +82,6 @@ const map = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(vw)} ${n(v
     </figure>
   </div>
 
-  <div class="container nodes">
-    <h3 class="nodes-h">{location.nodesTitle}</h3>
-    <table class="node-table">
-      <thead>
-        <tr>
-          <td></td>
-          {
-            nodes.map((node) => (
-              <th scope="col">
-                {node.name}
-                <span class="node-id">{node.id}</span>
-              </th>
-            ))
-          }
-        </tr>
-      </thead>
-      <tbody>
-        {
-          compareRows.map((row) => (
-            <tr>
-              <th scope="row">{row.k}</th>
-              {row.values.map((v) => (
-                <td>{v}</td>
-              ))}
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-    <ul class="node-list">
-      {
-        nodes.map((node) => (
-          <li class="node">
-            <p class="node-name">
-              {node.name}
-              <span class="node-id">{node.id}</span>
-            </p>
-            <dl>
-              {homeRows(node.specs).map((s) => (
-                <div class="node-row">
-                  <dt>{s.k}</dt>
-                  <dd>{s.v}</dd>
-                </div>
-              ))}
-            </dl>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="nodes-more">
-      <a class="link" href={localize('/specs', lang)}>{specsPage.homeLink}</a>
-    </p>
-  </div>
 </section>
 
 <!-- 地図の中身は set:html で入れるので、スコープの付かない書き方にする -->
