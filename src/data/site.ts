@@ -21,7 +21,7 @@ export const site = {
   /** 見出しの下に添える一言（構造化データの slogan と、SNSカードに使う） */
   tagline2: '切れないつながりを',
   keywords:
-    'ホスティング,サーバー,格安,プログラム,ASHIKA,ASHIKA Network,アシカ,あしか,アシカネットワーク,あしかネットワーク,アシカネット,プログラミング,開発,激安,常時稼働,Python,Discord,Discord Bot,Webアプリ',
+    'ホスティング,ホスティングサービス,hosting,Hosting,サーバー,レンタル,レンタルサーバー,VPS,KVM,格安,プログラム,ASHIKA,ashika,ASHIKA Network,ashikanet,アシカ,あしか,アシカネットワーク,あしかネットワーク,アシカネット,プログラミング,開発,激安,常時稼働,Python,Discord,Discord Bot,Webアプリ',
   ogImage: { path: '/uploads/image.png', width: 1200, height: 630, alt: 'ASHIKA Network ロゴ' },
   themeColor: '#14497e',
   /**

@@ -18,7 +18,7 @@ export const site = {
   alternateNames: ['ASHIKA', 'ASHIKAネットワーク', 'アシカネットワーク', 'あしかネットワーク'],
   tagline2: 'Connections that stay on',
   keywords:
-    'hosting,server,cheap hosting,Japan hosting,Osaka,Discord bot hosting,Python hosting,Node.js hosting,24/7,ASHIKA,ASHIKA Network',
+    'hosting,Hosting,hosting service,server,rental server,VPS,KVM,cheap hosting,Japan hosting,Osaka,Discord bot hosting,Python hosting,Node.js hosting,24/7,ASHIKA,ashika,ASHIKA Network,ashikanet',
   ogImage: { path: '/uploads/image.png', width: 1200, height: 630, alt: 'ASHIKA Network logo' },
   themeColor: '#14497e',
   googleVerification: '',
