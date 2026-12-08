@@ -39,7 +39,7 @@ const { hero } = content(lang).home;
     <div class="copy">
       <p class="best">{hero.headline.second}<sup><a href="#notes">{hero.headline.mark}</a></sup></p>
       <h1 id="hero-title">
-        {hero.headline.before}<span class="amt mk" data-count data-count-from={hero.bar.from} data-count-ms={hero.bar.duration} data-count-delay={hero.countDelay}>{hero.bar.price}</span>{hero.headline.after}
+        {hero.headline.before}<span class="amt mk" data-count data-count-pop data-count-from={hero.bar.from} data-count-ms={hero.bar.duration} data-count-delay={hero.countDelay}>{hero.bar.price}</span>{hero.headline.after}
       </h1>
       <p class="sub">{hero.sub}</p>
       <a class="btn btn-primary btn-lg go" href={hero.primary.href} target="_blank" rel="noopener">
@@ -156,7 +156,8 @@ const { hero } = content(lang).home;
   }
 
   /* ---------- 動き ----------
-     文は上から順に出る。ボールはゆっくり弾み、輪は外へ広がるように息をし、奥の波は左右に揺れる。
+     文は上から順に出る。金額は数え終わると一度大きくなって戻る。背景のアシカは動かさない。
+     ボールはゆっくり弾み、輪は外へ広がるように息をし、奥の波は左右に揺れる。
      動きを減らす設定では、どれも止まったままにする。 */
   @media (prefers-reduced-motion: no-preference) {
     .copy > * {
@@ -168,10 +169,6 @@ const { hero } = content(lang).home;
     .copy > :nth-child(4) { animation-delay: 0.24s; }
     .copy > :nth-child(5) { animation-delay: 0.32s; }
     .copy > :nth-child(6) { animation-delay: 0.4s; }
-
-    .seal-box {
-      animation: hero-in 0.9s var(--ease) both;
-    }
 
     .ball {
       animation: hero-bob 3.6s ease-in-out infinite;
@@ -203,8 +200,19 @@ const { hero } = content(lang).home;
     from { opacity: 0; translate: 0 18px; }
   }
 
-  @keyframes hero-in {
-    from { opacity: 0; translate: 0 28px; }
+  /* 金額: 数え終わったら一度大きくして戻す（src/scripts/site.ts が .is-popped を付ける） */
+  .amt {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .amt.is-popped {
+      animation: hero-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  }
+
+  @keyframes hero-pop {
+    40% { scale: 1.28; }
   }
 
   @keyframes hero-bob {

@@ -2,7 +2,7 @@
  * サイト全体の小さな動き。
  *  - [data-reveal]: 画面に入ったら少し持ち上げて出す（中身は最初から読める。動きを減らす設定では何もしない）
  *  - 各セクションの中身は、ここで自動的に「ふわっと出す」対象にする（読み込み時に画面の下にあるものだけ。順に少しずつ遅らせる）
- *  - [data-count]: 数字を数え上げる（data-count-from から中身の数字へ）
+ *  - [data-count]: 数字を数え上げる（data-count-from から中身の数字へ）。data-count-pop があれば、数え終わったら一度大きくして戻す（.is-popped）
  *  - [data-tabs]: タブの切り替え（矢印キー・Home・End に対応。自動では切り替えない）
  * メニュー・料金の切り替えなど、その部品だけの動きは各 .astro に書く。
  */
@@ -47,7 +47,10 @@ function count(el: HTMLElement) {
     const eased = 1 - Math.pow(1 - p, 3);
     show(from + (to - from) * eased);
     if (p < 1) requestAnimationFrame(step);
-    else el.textContent = text;
+    else {
+      el.textContent = text;
+      if (el.dataset.countPop !== undefined) el.classList.add('is-popped');
+    }
   };
   show(from);
   requestAnimationFrame(step);

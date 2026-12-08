@@ -22,11 +22,11 @@ export const hero = {
   secondary: { label: 'Compare prices', href: '#plans' },
   /** 右に出すパネルの画面の説明（読み上げ用） */
   visualAlt: 'The server console screen of the control panel',
-  countDelay: 350,
+  countDelay: 250,
   bar: {
     from: 1200,
     price: 30,
-    duration: 1700,
+    duration: 900,
     note: 'Tax included. Monthly terms.',
     bestShort: '*1 Our own survey, October 2026 (see notes)',
     bestNote: '*1 Our own survey, October 2026: compared with the monthly price (tax included) of the cheapest plan of hosting services in Japan for Discord bots and always-on programs.',
