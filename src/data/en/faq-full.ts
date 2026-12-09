@@ -86,7 +86,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: 'Does my balance expire?',
-        a: 'It is valid for 12 months, counting from the month in which you no longer have a running server. It also expires when you delete your account. See the Payment Services Act Notice for details.',
+        a: 'It is valid for 12 months, counting from the month in which you no longer have a running server. It also expires when you delete your account yourself. See the Payment Services Act Notice for details.',
       },
       {
         q: 'Can my balance be refunded?',
