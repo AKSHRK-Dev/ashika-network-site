@@ -110,13 +110,15 @@ export type Plan = {
   hot?: boolean;
   /** 料金の下に出す1行の但し書き（受付開始日など）。無ければ出ない */
   note?: string;
+  /** 3ヶ月契約が無いプラン（VPS）。quarterly は月額×3 を入れておき、画面では月額だけを出す */
+  monthlyOnly?: boolean;
   /** 申し込み先。要問い合わせのプランは Discord を指す */
   href: string;
 };
 
 export const specLabels = ['メモリ', 'CPU', '容量', 'バックアップ', 'IPv4'];
 
-export type PlanKind = 'standard' | 'memory' | 'nextjs' | 'enterprise';
+export type PlanKind = 'standard' | 'memory' | 'nextjs' | 'vps' | 'enterprise';
 
 /**
  * 種別ごとのプラン一覧。
@@ -139,6 +141,14 @@ const planList: Record<PlanKind, Plan[]> = {
     { name: 'Next.js 2GB', monthly: 230, quarterly: 630, specs: ['2048MB', '150%', '10240MB', '5', '共有'], fit: '小さめのサイトや個人のアプリ', hot: true, href: 'https://dash.ashikanw.com/order/nextjs-2gb' },
     { name: 'Next.js 4GB', monthly: 470, quarterly: 1290, specs: ['4096MB', '200%', '20480MB', '5', '共有'], fit: '画像の多いサイトやアクセスの多いアプリ', href: 'https://dash.ashikanw.com/order/nextjs-4gb' },
   ],
+  vps: [
+    { name: 'ミニ', monthly: 300, quarterly: 900, monthlyOnly: true, specs: ['512MB', '100%', '10240MB', '2', '共有'], fit: 'root で Linux を試す', href: 'https://dash.ashikanw.com/order/vps-512m' },
+    { name: 'ベーシック', monthly: 550, quarterly: 1650, monthlyOnly: true, specs: ['1024MB', '100%', '20480MB', '2', '共有'], fit: '小さなサーバーを常時動かす', hot: true, href: 'https://dash.ashikanw.com/order/vps-1g' },
+    { name: 'プラス', monthly: 710, quarterly: 2130, monthlyOnly: true, specs: ['2048MB', '200%', '40960MB', '2', '共有'], fit: 'いくつかのサービスをまとめて動かす', href: 'https://dash.ashikanw.com/order/vps-2g' },
+    { name: 'プロ', monthly: 850, quarterly: 2550, monthlyOnly: true, specs: ['4096MB', '300%', '61440MB', '2', '共有'], fit: '重めの処理やビルドに', href: 'https://dash.ashikanw.com/order/vps-4g' },
+    { name: 'マックス', monthly: 1470, quarterly: 4410, monthlyOnly: true, specs: ['8192MB', '400%', '102400MB', '2', '共有'], fit: '大きなアプリを動かす', href: 'https://dash.ashikanw.com/order/vps-8g' },
+    { name: 'ウルトラ', monthly: 2470, quarterly: 7410, monthlyOnly: true, specs: ['12288MB', '600%', '153600MB', '2', '共有'], fit: 'VPS の上限まで使う', href: 'https://dash.ashikanw.com/order/vps-12g' },
+  ],
   enterprise: [
     { name: '個別構成', monthly: null, quarterly: null, specs: ['要相談', '要相談', '要相談', '要相談', '要相談'], fit: '上記に収まらない規模で使う', href: links.discord },
   ],
@@ -151,6 +161,7 @@ export const plans = {
     { key: 'standard', label: '標準プラン', desc: 'Bot・Webアプリ・検証に。CPUとメモリのバランス型。' },
     { key: 'memory', label: '大容量メモリプラン', desc: 'データ処理など、メモリを多く使う処理に。' },
     { key: 'nextjs', label: 'Next.js プラン', desc: 'Next.js 向け。置くだけでビルドして公開します。' },
+    { key: 'vps', label: 'VPS', desc: 'Ubuntu などの Linux を root で使えます。' },
     { key: 'enterprise', label: 'エンタープライズ', desc: '規格外の構成は、Discord でご相談ください。' },
   ] as const,
   terms: { monthly: '月額', quarterly: '3ヶ月契約' }, // お得率は料金データから自動計算
@@ -184,6 +195,7 @@ export const plans = {
       quarterly: { before: '1ヶ月あたり ', after: '' },
     },
     /** 金額を出さないプラン（monthly が null）の表示 */
+    monthlyOnly: '月額のみ（3ヶ月契約はありません）',
     ask: { price: '要問い合わせ', note: '構成に応じてお見積りします', button: 'Discordで相談する' },
   },
   /** 料金表のすぐ下の1行。細かい条件は、いちばん下の notes（注記・出典）に置く */

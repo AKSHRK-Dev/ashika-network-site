@@ -80,7 +80,7 @@ const tabParts = (label: string) => {
       plans.kinds.map((k, ki) => (
         <div class="kind" id={`plans-${k.key}`} role="tabpanel" aria-labelledby={`plans-tab-${k.key}`} hidden={ki !== 0}>
           <p class="kind-desc">{k.desc}</p>
-          <ul class="cards">
+          <ul class:list={['cards', plans.list[k.key].length === 6 && 'cards-3']}>
             {plans.list[k.key].map((p) => {
               const ask = p.monthly === null || p.quarterly === null;
               return (
@@ -101,15 +101,21 @@ const tabParts = (label: string) => {
                       </p>
                       <p class="price" data-term-show="quarterly">
                         <span class="yen">¥</span>
-                        <span class="num mk">{p.quarterly}</span>
-                        <span class="unit">{L.unit.quarterly}</span>
+                        <span class="num mk">{p.monthlyOnly ? p.monthly : p.quarterly}</span>
+                        <span class="unit">{p.monthlyOnly ? L.unit.monthly : L.unit.quarterly}</span>
                       </p>
-                      <p class="pnote" data-term-show="monthly">
-                        {L.note.monthly.before}<b>¥{perMonth(p.quarterly!)}</b>{L.note.monthly.after}
-                      </p>
-                      <p class="pnote" data-term-show="quarterly">
-                        {L.note.quarterly.before}<b>¥{perMonth(p.quarterly!)}</b>{L.note.quarterly.after}
-                      </p>
+                      {p.monthlyOnly ? (
+                        <p class="pnote">{L.monthlyOnly}</p>
+                      ) : (
+                        <Fragment>
+                          <p class="pnote" data-term-show="monthly">
+                            {L.note.monthly.before}<b>¥{perMonth(p.quarterly!)}</b>{L.note.monthly.after}
+                          </p>
+                          <p class="pnote" data-term-show="quarterly">
+                            {L.note.quarterly.before}<b>¥{perMonth(p.quarterly!)}</b>{L.note.quarterly.after}
+                          </p>
+                        </Fragment>
+                      )}
                     </div>
                   )}
                   {p.note && <p class="pstart">{p.note}</p>}
@@ -174,7 +180,7 @@ const tabParts = (label: string) => {
                             <td class="c-bk">{p.specs[3]}</td>
                             <td class="c-price">
                               <span class="num" data-term-show="monthly">{yen(p.monthly)}</span>
-                              <span class="num" data-term-show="quarterly">{yen(p.quarterly)}</span>
+                              <span class="num" data-term-show="quarterly">{p.monthlyOnly ? `${yen(p.monthly)}${L.unit.monthly}` : yen(p.quarterly)}</span>
                             </td>
                           </tr>
                         ),
@@ -198,8 +204,8 @@ const tabParts = (label: string) => {
                               <span class="unit">{L.unit.monthly}</span>
                             </p>
                             <p class="pt-d-price" data-term-show="quarterly">
-                              <span class="num mk">{yen(p.quarterly!)}</span>
-                              <span class="unit">{L.unit.quarterly}</span>
+                              <span class="num mk">{yen(p.monthlyOnly ? p.monthly! : p.quarterly!)}</span>
+                              <span class="unit">{p.monthlyOnly ? L.unit.monthly : L.unit.quarterly}</span>
                             </p>
                           </Fragment>
                         )}
@@ -207,6 +213,8 @@ const tabParts = (label: string) => {
                       <p class="pt-d-fit">{p.fit}</p>
                       {ask ? (
                         <p class="pt-d-note">{L.ask.note}</p>
+                      ) : p.monthlyOnly ? (
+                        <p class="pt-d-note">{L.monthlyOnly}</p>
                       ) : (
                         <Fragment>
                           <p class="pt-d-note" data-term-show="monthly">
@@ -850,16 +858,25 @@ const tabParts = (label: string) => {
     }
   }
 
+  /* 6枚（VPS）は 3×2 に並べる（5枚＋1枚にしない） */
+  .cards.cards-3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+
+  /* 種類が5つになったので、タブは1段に並べ、「月額／3ヶ月契約」はその下に置く */
   @media (min-width: 700px) {
     .kinds {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 1000px) {
     .kinds {
-      flex: 1 1 0;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
+  }
+
+  @media (min-width: 1000px) {
 
     .term {
       flex: 0 0 auto;
