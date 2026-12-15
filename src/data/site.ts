@@ -144,6 +144,7 @@ export const seo = {
   /** 規約ページ以外で、サイトマップに載せるページ */
   pages: [
     { path: '/', lastmod: '2026-11-15', changefreq: 'weekly', priority: 1 },
+    { path: '/vps', lastmod: '2026-12-15', changefreq: 'weekly', priority: 0.9 },
     { path: '/discord-bot', lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.9 },
     { path: '/python', lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.9 },
     { path: '/faq', lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.8 },
@@ -194,6 +195,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
     title: 'サービス',
     items: [
       { label: '料金・プラン', href: '/#plans' },
+      { label: 'VPS', href: '/vps' },
       { label: 'できること', href: '/#uses' },
       { label: '残高のチャージ', href: '/#charge' },
       { label: 'お客様パネルの画面', href: '/#panel' },

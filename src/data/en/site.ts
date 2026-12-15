@@ -66,6 +66,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
     title: 'Service',
     items: [
       { label: 'Pricing and plans', href: '/en#plans' },
+      { label: 'VPS', href: '/en/vps' },
       { label: 'What you can run', href: '/en#uses' },
       { label: 'Topping up', href: '/en#charge' },
       { label: 'The customer panel', href: '/en#panel' },
