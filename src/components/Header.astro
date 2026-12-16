@@ -82,7 +82,7 @@ const isCurrent = (href: string) =>
 
     <div class="actions">
       <a class="btn btn-outline btn-sm login" href={links.dash} target="_blank" rel="noopener">{ui.header.login}</a>
-      <a class="btn btn-primary btn-sm apply" href={links.shop} target="_blank" rel="noopener">{ui.header.register}</a>
+      {/* サービス終了に伴い「お申し込み」は出さない */}
       <button
         class="menu-btn"
         id="menuBtn"
@@ -135,10 +135,6 @@ const isCurrent = (href: string) =>
       </ul>
       <div class="m-actions">
         <a class="btn btn-outline" href={links.dash} target="_blank" rel="noopener">{ui.header.login}</a>
-        <a class="btn btn-primary" href={links.shop} target="_blank" rel="noopener">
-          {ui.header.register}
-          <Icon name="arrow" size={18} class="arrow" />
-        </a>
       </div>
     </div>
   </nav>

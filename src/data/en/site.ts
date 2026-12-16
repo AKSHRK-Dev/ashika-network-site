@@ -12,9 +12,9 @@ export const site = {
   name: 'ASHIKA Network',
   tagline: 'Affordable hosting',
   url: 'https://www.ashikanw.com',
-  homeTitle: 'Affordable hosting | ASHIKA Network',
+  homeTitle: 'Closing notice | ASHIKA Network',
   description:
-    'A place for the programs you want to keep running, from ¥30 a month in Osaka, Japan. Discord bots, web apps, scheduled scripts and more. Monthly terms, no long contracts.',
+    'ASHIKA Network will close at 23:59 JST on December 31, 2026. How to get a refund of your balance or move to PCS.',
   alternateNames: ['ASHIKA', 'ASHIKAネットワーク', 'アシカネットワーク', 'あしかネットワーク'],
   tagline2: 'Connections that stay on',
   keywords:
@@ -34,7 +34,7 @@ export const ui = {
     menuAria: 'Menu',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
-    tagline: 'Affordable hosting from ¥30 a month',
+    tagline: 'ASHIKA Network closes on December 31, 2026',
     subAria: 'Related sites',
   },
   footer: {
@@ -52,10 +52,7 @@ export const ui = {
 } as const;
 
 export const nav: NavItem[] = [
-  { label: 'What you can run', href: '/en#uses' },
-  { label: 'Pricing', href: '/en#plans' },
-  { label: 'Peace of mind', href: '/en#trust' },
-  { label: 'Top up', href: '/en#charge' },
+  { label: 'Closing notice', href: '/en' },
   { label: 'FAQ', href: '/en/faq' },
   { label: 'Docs', href: links.docs, external: true },
   { label: 'Status', href: links.status, external: true },
@@ -65,15 +62,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
   {
     title: 'Service',
     items: [
-      { label: 'Pricing and plans', href: '/en#plans' },
-      { label: 'VPS', href: '/en/vps' },
-      { label: 'What you can run', href: '/en#uses' },
-      { label: 'Topping up', href: '/en#charge' },
-      { label: 'The customer panel', href: '/en#panel' },
-      { label: 'Where we are', href: '/en#location' },
-      { label: 'From sign-up to launch', href: '/en#flow' },
-      { label: 'Price comparison', href: '/en#compare' },
-      { label: 'Giving 0.5% of revenue', href: '/en#climate' },
+      { label: 'Closing notice', href: '/en' },
     ],
   },
   {
@@ -98,10 +87,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
   {
     title: 'Customer panel',
     items: [
-      { label: 'Create an account', href: links.register, external: true },
       { label: 'Log in', href: links.dash, external: true },
-      { label: 'Buy a server', href: links.shop, external: true },
-      { label: 'Top up your balance', href: links.charge, external: true },
       { label: 'Your servers', href: `${links.dash}/servers`, external: true },
       { label: 'Account settings', href: `${links.dash}/account`, external: true },
     ],

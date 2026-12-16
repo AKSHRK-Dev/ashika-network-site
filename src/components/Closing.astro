@@ -1,0 +1,182 @@
+---
+/**
+ * サービス終了のお知らせ（2026年12月31日 23:59 終了）。トップ・/vps・/closing が同じ中身を出す。
+ * 料金や申し込みの案内は出さない（終了後は通信販売の広告をしないため）。
+ */
+import '../styles/guide.css';
+import Base from '../layouts/Base.astro';
+import { langOf, localize } from '../i18n';
+
+const lang = langOf(Astro.url);
+const en = lang === 'en';
+const PCS = 'https://pcs-cloud.ne.jp/ashika';
+const DISCORD = 'https://discord.gg/4BVjP4k9TB';
+
+const t = en
+  ? {
+      title: 'ASHIKA Network is closing',
+      heading: 'ASHIKA Network will close on December 31, 2026',
+      date: 'December 2026',
+      lead: 'ASHIKA Network will end all services at 23:59 JST on December 31, 2026. Thank you for using ASHIKA Network. Customers can move to PCS (TEXSERVER), a Discord bot hosting service, at no cost.',
+      sections: [
+        {
+          heading: 'Schedule',
+          items: [
+            'New orders and balance top-ups are closed.',
+            'December 31, 2026, 23:59 JST: all servers stop and their data is deleted. Please download anything you need before then.',
+            'Fees for any contract period after January 1, 2027 are returned to your balance on a daily pro-rata basis.',
+          ],
+        },
+        {
+          heading: 'Your balance (choose one)',
+          items: [
+            'Refund: the paid part of your balance is refunded by bank transfer, and PCS gives you one Light plan server free for 30 days.',
+            'Move to PCS: the same amount becomes PCS balance. No refund from ASHIKA Network.',
+            'Balance given as an invitation reward is not covered by either option.',
+          ],
+        },
+        {
+          heading: 'How to choose',
+          steps: [
+            'Open pcs-cloud.ne.jp/ashika',
+            'Log in to PCS (you can create an account for free)',
+            'Press "Log in with ASHIKA" and log in with your ASHIKA account',
+            'Choose refund or move',
+          ],
+          text: 'For a refund without a PCS account, send your registered email address and bank details to support@ashikanw.com or our Discord.',
+        },
+        {
+          heading: 'Deadline',
+          text: 'December 31, 2026, 23:59 JST. Balances with no request by then will lapse.',
+        },
+      ],
+      pcs: 'Go to PCS',
+      panel: 'Customer panel',
+      contact: 'Questions about refunds: support@ashikanw.com or the ASHIKA Network Discord. Questions about PCS: the PCS Discord.',
+    }
+  : {
+      title: 'サービス終了のお知らせ',
+      heading: 'ASHIKA Network は 2026年12月31日 をもってサービスを終了します',
+      date: '2026年12月',
+      lead: 'ASHIKA Network は、2026年12月31日 23:59 をもって、すべてのサービスの提供を終了いたします。これまでご利用いただき、ありがとうございました。ご利用中の皆さまは、Discord bot ホスティングの PCS（TEXSERVER）で、費用なしでお引き受けいただけます。',
+      sections: [
+        {
+          heading: '終了の予定',
+          items: [
+            '新規のお申し込みと、残高のチャージの受け付けを終了しました。',
+            '2026年12月31日 23:59 に、すべてのサーバーを停止し、データを削除します。必要なデータは、それまでにお手元へ保存してください。',
+            '2027年1月1日以降の契約期間の料金は、日割りで残高に戻します。',
+          ],
+        },
+        {
+          heading: '残高の受け取り方（どちらか1つ）',
+          items: [
+            '返金を受ける: 有償で購入した残高を銀行振込で返金します。あわせて、PCS のライトプランのサーバーを1台、30日間無料でお使いいただけます。',
+            'PCS へ移す: 残高と同じ額を、PCS の残高としてお使いいただけます。ASHIKA Network からの返金はありません。',
+            '招待特典で付与された残高は、どちらの対象にもなりません。',
+          ],
+        },
+        {
+          heading: '手順',
+          steps: [
+            'pcs-cloud.ne.jp/ashika を開きます',
+            'PCS にログインします（アカウントは無料で作れます）',
+            '「ASHIKA でログイン」を押し、ASHIKA のアカウントでログインします',
+            '受け取り方を選んで完了です',
+          ],
+          text: 'PCS のアカウントを作らずに返金だけをご希望の方は、登録しているメールアドレスと振込先を、support@ashikanw.com または公式Discord へお送りください。',
+        },
+        {
+          heading: '受付期限',
+          text: '2026年12月31日 23:59 まで。期限までにお手続きやご連絡がない場合、残高は失効します。',
+        },
+      ],
+      pcs: 'PCS でお手続き',
+      panel: 'お客様パネル',
+      contact: '返金について: support@ashikanw.com、または ASHIKA Network 公式Discord。PCS でのお手続きについて: PCS 公式Discord。',
+    };
+---
+
+<Base title={t.title} description={t.lead} path={localize('/', lang)}>
+  <section class="g-hero wm wm-sm">
+    <div class="container">
+      <h1>{t.heading}</h1>
+      <p class="g-date">{t.date}</p>
+    </div>
+  </section>
+  <div class="container closing-body">
+    <p>{t.lead}</p>
+    <p class="closing-actions">
+      <a class="btn btn-primary" href={PCS} target="_blank" rel="noopener">{t.pcs}</a>
+      <a class="btn btn-outline" href="https://dash.ashikanw.com" target="_blank" rel="noopener">{t.panel}</a>
+    </p>
+    {
+      t.sections.map((section) => (
+        <>
+          <h2>{section.heading}</h2>
+          {section.items ? (
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          ) : null}
+          {section.steps ? (
+            <ol>
+              {section.steps.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ol>
+          ) : null}
+          {section.text ? <p>{section.text}</p> : null}
+        </>
+      ))
+    }
+    <p class="closing-contact">
+      {t.contact}
+      <br /><a href={DISCORD} target="_blank" rel="noopener">{DISCORD}</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .closing-body {
+    max-width: 760px;
+    padding-block: clamp(28px, 4.5vw, 48px) clamp(56px, 8vw, 96px);
+  }
+
+  .closing-body h2 {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .closing-body p,
+  .closing-body li {
+    margin-top: 0.75rem;
+    font-size: 0.98rem;
+    line-height: 1.95;
+    color: var(--ink-2);
+  }
+
+  .closing-body ul {
+    padding-left: 1.4em;
+    list-style: disc;
+  }
+
+  .closing-body ol {
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+
+  .closing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .closing-contact {
+    margin-top: 2rem;
+  }
+</style>

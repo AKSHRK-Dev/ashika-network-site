@@ -12,10 +12,10 @@ export const site = {
    * 「ASHIKA Network」は Google が別枠（サイト名）で出すので、ここでは繰り返さず、
    * 覚えてほしい一言と、探されている言葉を入れる。
    */
-  homeTitle: '格安ホスティングならASHIKA Network｜月30円から',
+  homeTitle: 'サービス終了のお知らせ｜ASHIKA Network',
   /** 検索結果の説明文（トップページと、説明を指定しないページで使う。90〜120文字が目安） */
   description:
-    '動かし続けたいプログラムの置き場所を、大阪から月30円で提供します。Discord Bot、Webアプリ、定期実行のスクリプトなど。1ヶ月単位でご契約でき、長期の縛りはありません。',
+    'ASHIKA Network は 2026年12月31日 23:59 をもってサービスを終了します。残高の返金と、PCS へのお引き継ぎのご案内です。',
   /** 検索エンジンに伝えるサイト名の別名（構造化データ用） */
   alternateNames: ['ASHIKA', 'ASHIKAネットワーク', 'アシカネットワーク', 'あしかネットワーク'],
   /** 見出しの下に添える一言（構造化データの slogan と、SNSカードに使う） */
@@ -64,7 +64,7 @@ export const ui = {
     menuOpen: 'メニューを開く',
     menuClose: 'メニューを閉じる',
     /** 広い画面で、いちばん上の細い帯に出す一言と、その右のリンクの読み上げ名 */
-    tagline: '月30円からの格安ホスティング',
+    tagline: '2026年12月31日をもってサービスを終了します',
     subAria: '関連サイト',
   },
   footer: {
@@ -179,10 +179,7 @@ export type NavItem = { label: string; href: string; external?: boolean };
 
 /** ヘッダーのナビゲーション */
 export const nav: NavItem[] = [
-  { label: 'できること', href: '/#uses' },
-  { label: '料金', href: '/#plans' },
-  { label: '安心への取り組み', href: '/#trust' },
-  { label: '残高チャージ', href: '/#charge' },
+  { label: 'サービス終了のお知らせ', href: '/' },
   { label: 'よくある質問', href: '/faq' },
   { label: 'ドキュメント', href: links.docs, external: true },
   { label: '稼働状況', href: links.status, external: true },
@@ -194,15 +191,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
   {
     title: 'サービス',
     items: [
-      { label: '料金・プラン', href: '/#plans' },
-      { label: 'VPS', href: '/vps' },
-      { label: 'できること', href: '/#uses' },
-      { label: '残高のチャージ', href: '/#charge' },
-      { label: 'お客様パネルの画面', href: '/#panel' },
-      { label: '置き場所', href: '/#location' },
-      { label: '申し込みから公開まで', href: '/#flow' },
-      { label: '他社との料金比較', href: '/#compare' },
-      { label: '売上の0.5%を寄付', href: '/#climate' },
+      { label: 'サービス終了のお知らせ', href: '/' },
     ],
   },
   {
@@ -227,10 +216,7 @@ export const footerColumns: { title: string; items: NavItem[] }[] = [
   {
     title: 'お客様パネル',
     items: [
-      { label: 'はじめて登録する', href: links.register, external: true },
       { label: 'ログインする', href: links.dash, external: true },
-      { label: 'サーバーを購入する', href: links.shop, external: true },
-      { label: '残高をチャージする', href: links.charge, external: true },
       { label: 'サーバーの一覧', href: `${links.dash}/servers`, external: true },
       { label: 'アカウントの設定', href: `${links.dash}/account`, external: true },
     ],
